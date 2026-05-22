@@ -815,8 +815,8 @@ class GPSData
 					{
 						// This is a route segment with 2 or more points
 						$this->isRoute = true;
-						$this->route[$this->trackCount] = new \stdClass;
-						$this->route[$this->trackCount]->description = '';
+						$this->route[$this->routeCount] = new \stdClass;
+						$this->route[$this->routeCount]->description = '';
 						if ($trackname != '')
 						{
 							$this->route[$this->routeCount]->trackname = $trackname;
