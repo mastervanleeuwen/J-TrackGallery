@@ -31,7 +31,7 @@ ToolbarHelper::addNew('newcat', $alt = 'COM_JTG_NEW_CATEGORY');
 ToolbarHelper::custom('managecatpics', 'new-style.png', 'new-style.png', 'COM_JTG_MANAGE_PICS', false);
 ToolbarHelper::publishList();
 ToolbarHelper::unpublishList();
-ToolbarHelper::deleteList('COM_JTG_DELETE_IMAGES');
+ToolbarHelper::deleteList('COM_JTG_DELETE_CATS');
 //ToolbarHelper::help('categories', true);
 
 $ordering = ($this->lists['order'] == 'ordering');

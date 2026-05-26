@@ -447,7 +447,7 @@ class HtmlView extends JtgView
 		{
 			// Missing Category
 			$missingcat[$catid] = $catid;
-			$newcat[$catid] = new stdClass;
+			$newcat[$catid] = new \stdClass;
 			$newcat[$catid]->id = 0;
 			$newcat[$catid]->title = Text::sprintf('COM_JTG_ERROR_MISSING_CATID', $catid);
 			$newcat[$catid]->parent_id = 0;

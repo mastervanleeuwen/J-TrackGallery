@@ -414,25 +414,7 @@ class CategoriesModel extends ListModel
 			ArrayHelper::toInteger($cid);
 			$cids = implode(',', $cid);
 
-			// Delete the images
-			$query = "SELECT * FROM #__jtg_cats"
-			. "\n WHERE id IN ( ' . $cids . ' )";
-
 			$db = $this->getDbo();
-			$db->setQuery($query);
-			$rows = $db->loadObjectList();
-
-			if (!$db->execute())
-			{
-				$this->setError($db->getErrorMsg());
-
-				return false;
-			}
-
-			foreach ($rows as $row)
-			{
-				File::delete(JPATH_SITE . '/images/jtrackgallery/cats/' . $row->image);
-			}
 
 			// Delete from DB
 			$query = 'DELETE FROM #__jtg_cats'
