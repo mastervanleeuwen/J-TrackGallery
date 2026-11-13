@@ -505,7 +505,7 @@ else
 	}
 	if ($this->canDo->get('core.delete')) {
 ?>
-  <a href="<?php echo Route::_('index.php?option=com_jtg&controller=track&task=delete&id=').$this->id; ?>"
+  <a href="<?php echo Route::_('index.php?option=com_jtg&controller=track&task=delete&id='.$this->id); ?>"
                onclick="return confirm('<?php echo Text::_('COM_JTG_VALIDATE_DELETE_TRACK')?>')">
   <button class="btn btn-danger" type="button">
     <?php echo Text::_('JACTION_DELETE'); ?>

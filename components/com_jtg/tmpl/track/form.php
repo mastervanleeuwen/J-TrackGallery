@@ -432,9 +432,6 @@ if ($this->cfg->access == 1)
 			<button class="btn btn-primary" type="button" onclick="<?php echo $buttonaction; ?>">
 				<?php echo $buttontext; ?>
 			</button>
-			<button class="btn btn-danger" type="button" onclick="Joomla.submitbutton('reset')">
-				<?php echo Text::_('COM_JTG_RESET') ?>
-			</button>
 			<?php
 			if (isset($this->id) && !empty($this->track->title))
 			{
