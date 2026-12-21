@@ -762,7 +762,7 @@ class FilesModel extends AdminModel
 
 		if ($nullter !== false)
 		{
-			$nullter = new stdClass;
+			$nullter = new \stdClass;
 			$nullter->title = Text::_('COM_JTG_SELECT');
 			$nullter->id = null;
 			array_unshift($users, $nullter);

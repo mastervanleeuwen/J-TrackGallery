@@ -26,7 +26,7 @@ if ($this->id < 1)
 	$title = Text::_('COM_JTG_ADD_TERRAIN');
 	$save["func"] = 'save';
 	$save["name"] = 'COM_JTG_SAVE';
-	$terrain = new stdClass;
+	$terrain = new \stdClass;
 	$terrain->title = "";
 	$terrain->published = 1;
 	$terrain->checked_out = 0;
