@@ -75,11 +75,26 @@ class FilesModel extends AdminModel
 	function updateGeneratedValues()
 	{
 		// Get the post data
-		$id = Factory::getApplication()->input->get('id');
-		$file = Factory::getApplication()->input->get('file');
-		$cfg = JtgHelper::getConfig();
-		$file = JPATH_SITE . '/images/jtrackgallery/uploaded_tracks/' . $file;
-		$gpsData = new GPSData($file, $file);
+		$input = Factory::getApplication()->input;
+		$id = $input->getInt('id');
+		$db = $this->getDbo();
+
+		// Read the filename from the database: input->get() applies the default 'cmd'
+		// filter, which strips spaces and non-ASCII characters, so the GPX file was not
+		// found when its name contained them.
+		$query = "SELECT file FROM #__jtg_files WHERE id=" . (int) $id;
+		$db->setQuery($query);
+		$filename = $db->loadResult();
+
+		if (!$filename)
+		{
+			$this->setError(Text::_('COM_JTG_GPS_FILE_ERROR_1'));
+			return false;
+		}
+
+		// Same path as the frontend (components/com_jtg/src/View/Track/HtmlView.php)
+		$file = JPATH_SITE . '/images/jtrackgallery/uploaded_tracks/' . strtolower($filename);
+		$gpsData = new GPSData($file, $filename);
 
 		if ($gpsData->displayErrors())
 		{
