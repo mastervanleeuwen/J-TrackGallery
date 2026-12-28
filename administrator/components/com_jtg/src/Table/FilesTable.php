@@ -92,7 +92,6 @@ class FilesTable extends Table implements TaggableTableInterface
 	 */
 	public function __construct(& $db)
 	{
-		parent::__construct('#__jtg_files', 'id', $db);
 		if (version_compare(JVERSION,'4.0','ge')) {
 			$this->typeAlias = 'com_jtg.file';
 		}
@@ -100,6 +99,7 @@ class FilesTable extends Table implements TaggableTableInterface
 			JObserverMapper::addObserverClassToClass('JTableObserverContenthistory', 'TableJTG_Files', array('typeAlias' => 'com_jtg.file'));
 			JTableObserverTags::createObserver($this, array('typeAlias' => 'com_jtg.file'));
 		}
+		parent::__construct('#__jtg_files', 'id', $db);
 	}
 
 	function getTypeAlias() { return 'com_jtg.file'; }
